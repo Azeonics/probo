@@ -309,7 +309,7 @@
   },
   "domainsSection": {
     "title": "Domeinen",
-    "description": "Uw compliancepagina is altijd beschikbaar op het standaard probopage.com-subdomein. U kunt deze ook aanbieden op een eigen aangepast domein."
+    "description": "Uw compliancepagina is altijd beschikbaar op het standaard portals.azeonics.com-subdomein. U kunt deze ook aanbieden op een eigen aangepast domein."
   },
   "slackSection": {
     "title": "Slack-meldingen",

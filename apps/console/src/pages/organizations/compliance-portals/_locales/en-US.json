@@ -526,7 +526,7 @@
   },
   "domainsSection": {
     "title": "Domains",
-    "description": "Your compliance portal is always available on its default probopage.com subdomain. You can also serve it on one custom domain of your own."
+    "description": "Your compliance portal is always available on its default portals.azeonics.com subdomain. You can also serve it on one custom domain of your own."
   },
   "slackSection": {
     "title": "Slack notifications",

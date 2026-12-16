@@ -526,7 +526,7 @@
   },
   "domainsSection": {
     "title": "Domaines",
-    "description": "Votre portail de conformité est toujours disponible sur son sous-domaine probopage.com par défaut. Vous pouvez également la publier sur un domaine personnalisé."
+    "description": "Votre portail de conformité est toujours disponible sur son sous-domaine portals.azeonics.com par défaut. Vous pouvez également la publier sur un domaine personnalisé."
   },
   "slackSection": {
     "title": "Notifications Slack",

@@ -57,12 +57,7 @@ Do not use custom links for confidential documents. Add those to the portal as r
 
 ## Domains
 
-On Azeonics Comply Cloud, every portal receives a Probo-managed domain based on its hosting region:
-
-- **United States:** `<portal-slug>.us.probopages.com`
-- **European Union:** `<portal-slug>.eu.probopages.com`
-
-Azeonics Comply obtains and renews TLS certificates for the managed domain automatically, so no DNS configuration is required. Certificates may be issued by Google Trust Services or Let’s Encrypt. After your custom domain becomes active, the managed `probopages.com` address redirects visitors to it.
+On compliance.azeonics.com, a portal is published on a custom domain that you connect. The DNS target shown in the instructions is configured by the deployment operator, and Azeonics Comply obtains and renews the TLS certificate automatically once DNS resolves.
 
 ### Connect a custom domain
 
@@ -72,7 +67,7 @@ Azeonics Comply obtains and renews TLS certificates for the managed domain autom
 2. Enter the hostname you want to use, such as `compliance.example.com` or `trust.example.com`, and select **Add domain**. A portal can use one custom domain.
 3. Create the DNS records shown by Azeonics Comply. Copy the record type, name, value, and TTL exactly. Self-hosted deployments must show an operator-owned CNAME target, not `custom.getprobo.com`.
 4. Wait for the domain and TLS certificate status to become active.
-5. Open the portal from the custom hostname and verify that it loads over HTTPS. Then open the managed address and confirm that it redirects to the custom hostname.
+5. Open the portal from the custom hostname and verify that it loads over HTTPS.
 
 </Steps>
 
@@ -82,8 +77,8 @@ DNS propagation and certificate provisioning can take time. Keep the records in 
 
 ### Self-hosted domains
 
-<Aside type="caution" title="Replace the Azeonics Comply Cloud CNAME target">
-  `custom.getprobo.com` routes to Azeonics Comply Cloud. A self-hosted deployment must set
+<Aside type="caution" title="Replace the upstream Probo Cloud CNAME target">
+  The default, `custom.getprobo.com`, routes to Probo Cloud, not to this deployment. A self-hosted deployment must set
   `PROBOD_CUSTOM_DOMAINS_CNAME_TARGET`, or `probo.customDomains.cnameTarget` in
   the Helm chart, to a stable hostname that reaches its own Compliance Portal
   entry point. Azeonics Comply displays this value in the DNS instructions and requires
@@ -111,7 +106,7 @@ In either mode, allow plain HTTP requests for `/.well-known/acme-challenge/` to 
 
 If the custom domain remains pending or reports a provisioning error, first confirm that its CNAME record exactly matches the value shown by Azeonics Comply and is visible through public DNS.
 
-Then check for Certificate Authority Authorization (CAA) records. Azeonics Comply Cloud uses both **Google Trust Services** and **Let’s Encrypt** for managed and custom-domain certificates. If your domain has a restrictive CAA policy, it must authorize both issuers:
+Then check for Certificate Authority Authorization (CAA) records. Azeonics Comply obtains portal certificates over ACME from **Let’s Encrypt**; **Google Trust Services** is also listed below so either issuer can be used. If your domain has a restrictive CAA policy, it must authorize these issuers:
 
 ```text
 example.com. CAA 0 issue "letsencrypt.org"

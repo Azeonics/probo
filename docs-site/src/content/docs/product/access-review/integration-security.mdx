@@ -1,12 +1,12 @@
 ---
 title: How Azeonics Comply Protects Integration Credentials
-description: How Azeonics Comply stores and uses API keys, OAuth tokens, and workload identity for access sources, and what controls protect your data on Azeonics Comply Cloud
+description: How Azeonics Comply stores and uses API keys, OAuth tokens, and workload identity for access sources, and what controls protect your data on compliance.azeonics.com
 ---
 
 import MermaidDiagram from "~/components/docs/MermaidDiagram.astro";
 import credentialFlow from "./integration-credential-flow.mermaid?raw";
 
-When you connect an access source with an API key or OAuth, you authorize Azeonics Comply to call the provider on your behalf. This page explains what happens to those credentials, what data Azeonics Comply collects, and the controls in place on **Azeonics Comply Cloud**. If you self-host Azeonics Comply, see [Self-hosted deployments](#self-hosted-deployments) for operator responsibilities.
+When you connect an access source with an API key or OAuth, you authorize Azeonics Comply to call the provider on your behalf. This page explains what happens to those credentials, what data Azeonics Comply collects, and the controls in place on **compliance.azeonics.com**, a self-hosted deployment operated by Azeonics. See [Self-hosted deployments](#self-hosted-deployments) for operator responsibilities.
 
 ## What you connect
 
@@ -43,7 +43,7 @@ This matches the safeguards described in our Privacy Policy: encryption in trans
 
 Azeonics Comply is not zero-knowledge: the service must process credentials to run integrations. The design goal is to **minimize exposure** (no re-display of secrets, decrypt only when needed, strict access control) and to **separate** the encryption key from the encrypted data.
 
-For network isolation, data-at-rest encryption, key custody, and backups, see [Azeonics Comply Cloud Infrastructure Security](/docs/deployment/infrastructure-security).
+For network isolation, data-at-rest encryption, key custody, and backups, see [Self-hosting](/docs/deployment/self-hosting).
 
 ## Access control and tenant isolation
 
@@ -69,13 +69,13 @@ Some provider APIs do not offer a read-only or narrowly scoped credential for li
 
 ## Network Restrictions
 
-Some providers can restrict API credentials to specific source IP addresses. For **Azeonics Comply Cloud**, allowlist the [public egress address](/docs/deployment/ip-ranges) for your region, or leave the restriction disabled. For a **self-hosted deployment**, allowlist the fixed egress addresses configured by your infrastructure operator.
+Some providers can restrict API credentials to specific source IP addresses. Allowlist the outbound IP address of compliance.azeonics.com (ask your Azeonics Comply administrator), or leave the restriction disabled.
 
 An IP restriction that does not include the deployment's outbound address causes the connector test or campaign fetch to fail even when the credential itself is valid.
 
 ## Self-hosted deployments
 
-When you run Azeonics Comply yourself, **you** operate the encryption key, HTTPS ingress, database, object storage, backups, and access to production systems. Configure the required `encryption-key` in probod settings; it encrypts sensitive data at rest the same way as Azeonics Comply Cloud's application layer. See [Configuration file](/docs/deployment/configuration/config-file#encryption-key) and [Self-hosting](/docs/deployment/self-hosting/docker-compose).
+When you run Azeonics Comply yourself, **you** operate the encryption key, HTTPS ingress, database, object storage, backups, and access to production systems. Configure the required `encryption-key` in probod settings; it encrypts sensitive data at rest. See [Configuration file](/docs/deployment/configuration/config-file#encryption-key) and [Self-hosting](/docs/deployment/self-hosting/docker-compose).
 
 Connector OAuth application IDs and secrets for each provider are also deployment configuration in self-hosted setups, not customer-pasted values in every case.
 
@@ -84,7 +84,6 @@ Connector OAuth application IDs and secrets for each provider are also deploymen
 - [Access Reviews overview](/docs/product/access-review/overview)
 - [Connector directory](/docs/product/access-review/directory)
 - [Amazon Web Services](/docs/product/access-review/aws)
-- [Public egress IP addresses](/docs/deployment/ip-ranges)
-- [Azeonics Comply Cloud Infrastructure Security](/docs/deployment/infrastructure-security)
+- [Self-hosting](/docs/deployment/self-hosting)
 - Privacy Policy
 - [Compliance Portal](https://compliance.azeonics.com)

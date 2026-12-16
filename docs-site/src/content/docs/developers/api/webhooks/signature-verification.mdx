@@ -62,7 +62,7 @@ Azeonics Comply generates that secret when you create the subscription. It does 
 
 </Steps>
 
-Cloud and default self-hosted senders stamp the timestamp at the start of each attempt, so a delayed retry still passes a 5-minute check. Self-hosted operators can change sender lease recovery with `PROBOD_WEBHOOK_STALE_AFTER`; that setting does not change this receiver check. Keep a 5-minute window unless you operate both sides and have a reason to change it.
+Default senders stamp the timestamp at the start of each attempt, so a delayed retry still passes a 5-minute check. Self-hosted operators can change sender lease recovery with `PROBOD_WEBHOOK_STALE_AFTER`; that setting does not change this receiver check. Keep a 5-minute window unless you operate both sides and have a reason to change it.
 
 ## Preserve the raw body
 

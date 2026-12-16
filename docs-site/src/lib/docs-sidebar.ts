@@ -101,19 +101,14 @@ export const docsSidebarGroups: DocsSidebarGroup[] = [
         slug: "docs/product/getting-started/product-overview",
       },
       {
-        label: "Choose a deployment",
-        icon: "terminal-window",
-        slug: "docs/product/getting-started/choose-deployment",
-      },
-      {
         label: "Quickstart",
         icon: "sparkle",
         slug: "docs/product/getting-started/quickstart",
       },
       {
-        label: "First steps with Azeonics Comply Cloud",
+        label: "First steps",
         icon: "compass",
-        slug: "docs/product/getting-started/cloud-first-steps",
+        slug: "docs/product/getting-started/first-steps",
       },
       {
         label: "First organization and framework",
@@ -696,28 +691,6 @@ export const docsSidebarGroups: DocsSidebarGroup[] = [
     showHeading: false,
     items: [
       { label: "Overview", icon: "book-open-text", slug: "docs/deployment" },
-    ],
-  },
-  {
-    id: "cloud",
-    sectionId: "deployment",
-    label: "Cloud",
-    icon: "cloud",
-    items: [
-      {
-        label: "Overview",
-        icon: "book-open-text",
-        slug: "docs/deployment/cloud",
-      },
-      {
-        label: "Infrastructure security",
-        icon: "shield-check",
-        slug: "docs/deployment/infrastructure-security",
-      },
-      {
-        label: "Egress IP addresses",
-        slug: "docs/deployment/ip-ranges",
-      },
     ],
   },
   {

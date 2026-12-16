@@ -36,7 +36,7 @@ func TestOVHcloudRegistration(t *testing.T) {
 	require.True(t, ok)
 
 	assert.Equal(t, "OVHcloud", reg.DisplayName)
-	assert.Equal(t, "https://www.probo.com/docs/product/access-review/ovhcloud", reg.DocumentationURL)
+	assert.Equal(t, "/docs/product/access-review/ovhcloud", reg.DocumentationURL)
 
 	// Both connect paths are offered: OAuth2 for one-click onboarding, client
 	// credentials for customers who need to hold (and be able to revoke) the

@@ -70,7 +70,7 @@ func TestGCPRegistration(t *testing.T) {
 	require.True(t, ok)
 
 	assert.Equal(t, "Google Cloud", reg.DisplayName)
-	assert.Equal(t, "https://www.probo.com/docs/product/access-review/gcp", reg.DocumentationURL)
+	assert.Equal(t, "/docs/product/access-review/gcp", reg.DocumentationURL)
 	assert.True(t, reg.SupportsWorkloadIdentity())
 	assert.False(t, reg.SupportsAPIKey())
 	assert.False(t, reg.IsManagedAPIKey())

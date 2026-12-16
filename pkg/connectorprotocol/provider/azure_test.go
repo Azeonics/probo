@@ -65,7 +65,7 @@ func TestAzureRegistration(t *testing.T) {
 	require.True(t, ok)
 
 	assert.Equal(t, "Microsoft Azure", reg.DisplayName)
-	assert.Equal(t, "https://www.probo.com/docs/product/access-review/azure", reg.DocumentationURL)
+	assert.Equal(t, "/docs/product/access-review/azure", reg.DocumentationURL)
 	assert.True(t, reg.SupportsWorkloadIdentity())
 	assert.False(t, reg.SupportsAPIKey())
 	assert.False(t, reg.IsManagedAPIKey())

@@ -46,7 +46,7 @@ func TestPlanetScaleRegistration(t *testing.T) {
 		reg.OAuth2.Scopes,
 	)
 	assert.Equal(t, "https://api.planetscale.com/v1/user", reg.Endpoints.Probe)
-	assert.Equal(t, "https://www.probo.com/docs/product/access-review/planetscale", reg.DocumentationURL)
+	assert.Equal(t, "/docs/product/access-review/planetscale", reg.DocumentationURL)
 
 	require.NotNil(t, reg.SetOrganizationSettings)
 

@@ -112,7 +112,7 @@ export function InstallSnippetSection({
           components={{
             link: (
               <Anchor
-                href="https://www.probo.com/docs/product/cookie-banner/javascript-sdk"
+                href="/docs/product/cookie-banner/javascript-sdk"
                 target="_blank"
                 rel="noopener noreferrer"
               />

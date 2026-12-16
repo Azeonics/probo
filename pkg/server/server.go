@@ -29,6 +29,7 @@ import (
 	"go.gearno.de/kit/httpserver"
 	"go.gearno.de/kit/log"
 	"go.probo.inc/probo/apps/console"
+	docssite "go.probo.inc/probo/docs-site"
 	employeeportalstatics "go.probo.inc/probo/apps/employee-portal"
 	"go.probo.inc/probo/pkg/accessreview"
 	"go.probo.inc/probo/pkg/agentexecution"
@@ -144,6 +145,7 @@ type Server struct {
 	mailActionsHandler           http.Handler
 	identityFederationHandler    http.Handler
 	consoleWebServer             *console_web.Server
+	docsHandler                  *docssite.Handler
 	consoleSecurityPolicy        string
 	employeePortalWebServer      *employeeportal_web.Server
 	employeePortalSecurityPolicy string
@@ -211,6 +213,11 @@ func NewServer(cfg Config) (*Server, error) {
 	}
 
 	apiServer, err := api.NewServer(apiCfg)
+	if err != nil {
+		return nil, err
+	}
+
+	docsHandler, err := docssite.NewHandler()
 	if err != nil {
 		return nil, err
 	}
@@ -286,6 +293,7 @@ func NewServer(cfg Config) (*Server, error) {
 		mailActionsHandler:           mailactions.NewMux(cfg.Mailman, cfg.TokenSecret),
 		identityFederationHandler:    identityFederationHandler,
 		consoleWebServer:             consoleWebServer,
+		docsHandler:                  docsHandler,
 		consoleSecurityPolicy:        consoleCSP,
 		employeePortalWebServer:      employeePortalWebServer,
 		employeePortalSecurityPolicy: employeePortalCSP,
@@ -345,6 +353,9 @@ func (s *Server) setupRoutes() {
 			},
 		)(http.StripPrefix(employeeportal_web.PathPrefix, employeePortalHandler)),
 	)
+
+	// Azeonics Comply documentation (static Starlight build, own CSP).
+	s.router.Mount(docssite.PathPrefix, http.StripPrefix(docssite.PathPrefix, s.docsHandler))
 
 	s.router.Mount(
 		"/",

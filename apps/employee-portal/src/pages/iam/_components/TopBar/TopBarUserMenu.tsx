@@ -19,6 +19,7 @@
 // SOFTWARE.
 
 import {
+  BookOpenTextIcon,
   CaretDownIcon,
   KeyIcon,
   MoonIcon,
@@ -169,6 +170,9 @@ export function TopBarUserMenu({
             {displayMode === "dark"
               ? t("userMenu.switchToLightMode")
               : t("userMenu.switchToDarkMode")}
+          </DropdownItem>
+          <DropdownItem iconStart={<BookOpenTextIcon />} render={<a href="/docs/" />}>
+            {t("userMenu.docs")}
           </DropdownItem>
           <DropdownItem iconStart={<QuestionIcon />} render={<a href="mailto:support@azeonics.com" />}>
             {t("userMenu.help")}

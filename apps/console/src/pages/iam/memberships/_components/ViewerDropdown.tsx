@@ -19,6 +19,7 @@
 // SOFTWARE.
 
 import {
+  BookOpenTextIcon,
   CaretDownIcon,
   KeyIcon,
   MoonIcon,
@@ -155,6 +156,9 @@ export function ViewerDropdown({ identityKey }: ViewerDropdownProps) {
             {displayMode === "dark"
               ? t("nav.switchToLightMode")
               : t("nav.switchToDarkMode")}
+          </DropdownItem>
+          <DropdownItem iconStart={<BookOpenTextIcon />} render={<a href="/docs/" />}>
+            {t("nav.docs")}
           </DropdownItem>
           <DropdownItem iconStart={<QuestionIcon />} render={<a href="mailto:support@azeonics.com" />}>
             {t("viewerDropdown.actions.help")}

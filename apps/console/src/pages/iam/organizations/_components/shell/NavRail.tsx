@@ -18,7 +18,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-import { LifebuoyIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
+import { BookOpenTextIcon, LifebuoyIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
 import { useDisplayMode } from "@probo/ui/src/v2/displayMode/useDisplayMode";
 import { ErrorBoundary } from "@probo/ui/src/v2/ErrorBoundary/ErrorBoundary";
 import { Suspense, useMemo } from "react";
@@ -402,6 +402,12 @@ export function NavRail({
               : t("nav.switchToDarkMode")
           }
           onClick={toggleDisplayMode}
+          weight="regular"
+        />
+        <NavRailItem
+          icon={BookOpenTextIcon}
+          label={t("nav.docs")}
+          href="/docs/"
           weight="regular"
         />
         <NavRailItem

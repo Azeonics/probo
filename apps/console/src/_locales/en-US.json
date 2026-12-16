@@ -1325,6 +1325,7 @@
   "nav": {
     "products": "Products",
     "help": "Help",
+    "docs": "Docs",
     "switchToDarkMode": "Switch to Dark Mode",
     "switchToLightMode": "Switch to Light Mode",
     "spotlight": {

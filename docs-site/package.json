@@ -1,0 +1,18 @@
+{
+  "name": "@azeonics/comply-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check-links": "node tools/check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.41.7",
+    "@phosphor-icons/core": "^2.1.1",
+    "astro": "^7.2.0",
+    "fuse.js": "^7.5.0",
+    "mermaid": "^11.16.1",
+    "sharp": "^0.34.5"
+  }
+}

@@ -67,7 +67,7 @@ export const EmailLayout = ({
             </Text>
             <Text style={footerAddress}>
               <span style={{verticalAlign: "middle"}}>Powered By </span>
-              <Link style={{display: "inline-block", height: "16px", verticalAlign: "middle"}} href="https://www.probo.com">
+              <Link style={{display: "inline-block", height: "16px", verticalAlign: "middle"}} href="https://www.azeonics.com">
                 <ProboLogo />
               </Link>
             </Text>

@@ -73,6 +73,7 @@
     "switchToDarkMode": "Passer en mode sombre",
     "switchToLightMode": "Passer en mode clair",
     "help": "Aide",
+    "docs": "Documentation",
     "signOut": "Se déconnecter",
     "signOutFailed": "Impossible de se déconnecter"
   },

@@ -1,0 +1,92 @@
+---
+title: Audits and findings
+description: Learn how Azeonics Comply audits scope a compliance review, connect controls, record findings like nonconformities, and preserve evidence for reports.
+---
+
+import { LinkCard, CardGrid } from "@astrojs/starlight/components";
+
+An audit in Azeonics Comply represents a defined review of an organization’s compliance program. It provides a place to scope the review, connect relevant controls, and collect the findings produced by that work.
+
+Prepare the [compliance program](/docs/product/compliance-program) and supporting [documents](/docs/product/document-management) before the review. Use [tasks](/docs/product/tasks/overview) to assign follow-up work once findings have been recorded.
+
+## Audit scope
+
+Define the audit independently from a framework. An audit may review all or part of a framework and can connect to controls and supporting program records. This keeps the review boundary explicit even when the organization operates several frameworks.
+
+## Audit programs
+
+An audit program groups the related audits for one framework, such as an initial certification, its surveillance audits, and the recertification. Open **Audits** and select **Programs** to see them. Creating an audit or an audit program opens its own page.
+
+A program holds the certificate window and its audits. Each audit in a program has a free-text role, such as "Surveillance 1". The program's **Next audit** date is the earliest start date among its open audits whose audit period has not ended. Since probod v0.373.0, this field is named `nextAuditAt` in GraphQL, n8n, and the CLI's JSON output, and `next_audit_at` in MCP (it was `nextAuditDueAt` before), and the console label changed from "Next audit due" to "Next audit".
+
+To add an audit to a program, open the program and select **Add audit** in its audits section. The new audit page opens with the program and its framework already selected. You can also drop a PDF report on the **Audits** page to open the new audit page with that file selected.
+
+The **Audits** list has a **Program** column that links each audit to its program page. Use the program filter above the list to show only the audits of one program.
+
+### Add a program to a calendar
+
+On a program page, select **Add to calendar** to put the program's schedule in your calendar. The calendar has one event per audit in the program, covering its audit period, and one event for the date the certificate expires.
+
+- **Google**, **Apple**, **Office 365**, or **Outlook** subscribes that calendar app to a live feed, so it stays in sync when audit dates change.
+- **Download iCal** saves a one-time `.ics` file that does not update.
+- **Copy subscription link (WebCal)** copies the feed address for any other calendar app.
+
+The subscription link contains its own access token and works without signing in, so share it only with people who may see the audit schedule. Audit programs, including the calendar export, are also available on GraphQL, MCP, n8n, and the [`prb audit-program`](/docs/developers/cli/commands/audit-program) command.
+
+## Findings
+
+Findings describe issues or observations identified during an audit or another review. Supported kinds include major nonconformity, minor nonconformity, observation, and exception.
+
+Every finding has a required title, shown in the findings list, on the finding page, and in the published findings document. Findings created before titles existed were given one from the first 200 characters of their description, or from their reference ID when the description was empty.
+
+Open **Findings** to see the list. Filter it by kind, status, priority, owner, or audit. Create a finding from the **New finding** page. The finding page shows the title inline, its properties, its treatment plans, and its linked audits. Tasks in a plan are shown only to people whose role can list tasks; others, such as an auditor who can read findings but not tasks, still see and work with the finding itself.
+
+A finding can be linked to more than one audit when the same underlying issue affects multiple reviews.
+
+## Treatment plans
+
+Use a finding for the reviewed issue, a treatment plan for how it will be addressed, and [tasks](/docs/product/tasks/overview) for the remediation work. A treatment plan is a standalone record of the organization with a title, description, owner, and due date. One plan can address several findings and group several tasks, and a finding can have several plans.
+
+Findings and tasks are not linked directly. A finding reaches its tasks, and a task its findings, through the plans they share. On the finding page, the **Treatment plans** section lets you add a plan by title, link or unlink tasks in each plan, and follow its progress as tasks are done. This preserves the original conclusion while allowing owners, due dates, and implementation evidence to change as work progresses.
+
+Treatment plans are not linked to internal controls, and they are different from the [mitigations](/docs/product/risk-management) that score and treat a risk in a risk analysis. Since probod v0.370.0, the direct finding-to-task links were replaced by treatment plans: each finding that had linked tasks received one plan holding those tasks. Treatment plans are also available on GraphQL, MCP, the [`prb treatment-plan`](/docs/developers/cli/commands/treatment-plan) command, and the [n8n Treatment Plan resource](/docs/developers/api/n8n/resources/treatment-plan).
+
+## Reports and evidence
+
+An audit can hold several report files, such as the final report and its management letter, or the report of each audit stage. Open the audit and upload files in its **Audit Reports** section. Each upload adds a file to the list; it no longer replaces the previous report. To remove a report, delete that file from the list. The other files stay attached.
+
+When an audit is shown on the [compliance portal](/docs/product/compliance-portal), visitors request access to it, and its report files are grouped under the audit in the access list and in Slack access request notifications.
+
+Since probod v0.373.0, the API exposes a list of report files instead of a single one: `reportFiles` in GraphQL and `report_file_ids` in MCP, and deleting a report needs the ID of the file to delete.
+
+Audit reports are generated from current audit records. Before sharing a report, verify the scope, linked controls, finding classification, and supporting evidence. Document publication and electronic signatures provide separate approval records when a report or policy requires formal sign-off.
+
+## Automation
+
+<CardGrid>
+  <LinkCard
+    title="CLI audit"
+    description="Manage audits with prb audit"
+    href="/docs/developers/cli/commands/audit"
+  />
+  <LinkCard
+    title="CLI finding"
+    description="Create and update findings from the command line"
+    href="/docs/developers/cli/commands/finding"
+  />
+  <LinkCard
+    title="MCP audits and findings"
+    description="Operate audits and findings from supported AI tools"
+    href="/docs/developers/api/mcp/tools/catalog/audits-and-findings"
+  />
+  <LinkCard
+    title="n8n Audit"
+    description="Automate audit operations in n8n"
+    href="/docs/developers/api/n8n/resources/audit"
+  />
+  <LinkCard
+    title="n8n Finding"
+    description="Automate finding operations in n8n"
+    href="/docs/developers/api/n8n/resources/finding"
+  />
+</CardGrid>

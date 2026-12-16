@@ -20,9 +20,9 @@
 
 package provider
 
-// accessReviewDocsBaseURL is the public probo.com docs root for access-review
+// accessReviewDocsBaseURL is the Azeonics Comply docs root served by probod at /docs for access-review
 // connectors; each documented provider's page lives at this base + its slug.
-const accessReviewDocsBaseURL = "https://www.probo.com/docs/product/access-review/"
+const accessReviewDocsBaseURL = "/docs/product/access-review/"
 
 // accessReviewDocsURL builds the public documentation URL for an access-review
 // connector from its page slug (e.g. "anthropic"). The slug is passed explicitly

@@ -2021,6 +2021,7 @@
   "nav": {
     "products": "Produits",
     "help": "Aide",
+    "docs": "Documentation",
     "switchToDarkMode": "Passer en mode sombre",
     "switchToLightMode": "Passer en mode clair",
     "spotlight": {

@@ -1,0 +1,224 @@
+---
+title: Azeonics Comply MCP server
+description: Introduces the Azeonics Comply MCP server, covering how connections authenticate, the 466 available tools, read-only testing, and the MCP Inspector.
+next:
+  link: "/docs/developers/api/mcp/integrations"
+  label: "Choose an MCP integration"
+---
+
+import { LinkCard, CardGrid } from "@astrojs/starlight/components";
+
+The Azeonics Comply MCP server lets AI assistants and developer tools work with your
+Azeonics Comply data through the open
+[Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro). A connected client
+can discover Azeonics Comply tools, inspect their input schemas, and—with your
+authorization—read or change organization-scoped records.
+
+Use MCP when you want to:
+
+- Ask questions that require live context from Azeonics Comply.
+- Review risks, controls, evidence, audits, and other compliance records.
+- Create or update records from an AI assistant.
+- Build an agentic workflow without implementing each Azeonics Comply API operation.
+
+:::caution
+MCP clients can invoke write and destructive tools. Review the requested tool
+and its arguments before approving a call, especially when the request updates
+or deletes data.
+:::
+
+## How a connection works
+
+1. Your MCP client connects to the regional or self-hosted Azeonics Comply endpoint.
+2. Azeonics Comply authenticates the connection with interactive OAuth or a scoped OAuth
+   token.
+3. During initialization, the client discovers the tools available from the
+   server and their JSON schemas.
+4. The client selects a tool based on your request and asks for approval when
+   its policy requires it.
+5. Azeonics Comply checks both the token scopes and the underlying user's permissions
+   before running the operation.
+
+MCP does not bypass Azeonics Comply's access controls. A token can only access an
+organization and perform an operation when both its granted scopes and its
+user's permissions allow it.
+
+## Connect to Azeonics Comply
+
+Choose the endpoint for the deployment that contains your data:
+
+| Deployment  | MCP endpoint                      |
+| ----------- | --------------------------------- |
+| Azeonics Comply US    | `https://compliance.azeonics.com/api/mcp/v1` |
+| Azeonics Comply EU    | `https://compliance.azeonics.com/api/mcp/v1` |
+| Self-hosted | `https://<your-host>/api/mcp/v1`  |
+
+The `/api/mcp/v1` path is required. Azeonics Comply serves MCP over Streamable HTTP; it
+does not expose REST-style routes for individual tools.
+
+Most interactive clients discover Azeonics Comply's OAuth configuration and open a
+browser authorization flow. For a client that requires static configuration,
+create a scoped OAuth token in Azeonics Comply and send it as a bearer credential.
+
+<CardGrid>
+  <LinkCard
+    title="Choose an integration"
+    description="Connect Claude, Cursor, VS Code, OpenAI, or another supported client"
+    href="/docs/developers/api/mcp/integrations"
+  />
+  <LinkCard
+    title="Authentication"
+    description="Configure OAuth, scopes, token refresh, and static credentials"
+    href="/docs/developers/api/mcp/authentication"
+  />
+</CardGrid>
+
+## Start with a read-only request
+
+After connecting a client, confirm the identity and organization boundary
+before asking it to change data:
+
+```text
+Use Probo to list the organizations I can access. Do not change anything.
+```
+
+Then include an organization in a narrow request:
+
+```text
+For organization org_xxx, summarize open high-priority risks and cite the
+record names and IDs. Do not change anything.
+```
+
+Explicit organization IDs remove ambiguity when an account can access more
+than one organization. Treat all IDs and pagination cursors as opaque strings.
+
+When you are ready to test a write, state the intended result and ask the
+client to show the proposed arguments before invoking the tool:
+
+```text
+Prepare a new third party named Acme Corp for cloud hosting in organization
+org_xxx. Show me the tool and arguments first; do not create it until I approve.
+```
+
+The exact approval experience depends on the MCP client.
+
+## Tools and schemas
+
+Azeonics Comply currently exposes **466 tools** generated from its server specification.
+They cover organizations, identity, risks, controls, frameworks, evidence,
+documents (including review comments, suggestions, and PDF export), tasks and their Linear
+and Asana sync (publish, link, and project mapping), assets, audits, audit programs, findings,
+connector health history, privacy, third parties, access reviews, the compliance portal, webhooks, cookie
+consent, and other compliance workflows.
+
+Since probod v0.363.0, a document has a single history and a published
+version is a tag on a revision. `listDocumentVersions` is removed: call
+`listDocumentRevisions` with `filter.versioned` set to `true` to list
+versions, then `getDocumentVersion`. `approver_ids` in `publishDocument`
+requests approval for a minor version as well as a major one, and
+`addDocument` takes `starting_major` and `starting_minor`. Update agents and
+prompts that still call the removed tool.
+
+`publishAssetList` takes an optional `asset_ids` list to publish only the
+selected active assets. Omit it, or send an empty list, to publish every active
+asset as before.
+
+Since probod v0.369.0, the tools that score and treat a risk in a risk
+analysis use the `Mitigation` name, such as `addMitigation`,
+`updateMitigation`, `listMitigations`, and `getMitigation`. Since probod
+v0.370.0, the `TreatmentPlan` tools manage a different record: a plan that
+links findings to tasks (`addTreatmentPlan`, `linkTreatmentPlanFinding`,
+`linkTreatmentPlanTask`, `listFindingTreatmentPlans`,
+`listTaskTreatmentPlans`, and related tools). `linkFindingTask` and
+`unlinkFindingTask` are removed: link a task to a finding through a treatment
+plan instead. `listFindingTasks` still lists the tasks reached through a
+finding's plans. Update agents and prompts that call the old risk treatment
+plan tools, because the same tool names now create a different record.
+
+Since probod v0.372.0, audit program schemas no longer include a status.
+
+Since probod v0.373.0, the audit program field `next_audit_due_at` is renamed
+`next_audit_at`: the start date of the earliest open audit whose audit period
+has not ended. An audit now holds several report files, listed in
+`report_file_ids`. `getAuditReportUrl` and `deleteAuditReport` take the
+`file_id` of the report next to the audit `id`, and `getAuditReportUrl`
+returns a files API download URL instead of a 15-minute presigned link.
+`listAudits` accepts `filter.audit_program_id` to list one program's audits,
+and the read-only `exportAuditProgramCalendar` tool returns a program's
+schedule as `.ics` `content` with a `filename`, a `feed_url`, and a
+`webcal_url` that calendar apps can subscribe to. Update agents and prompts
+that read `next_audit_due_at` or delete a report without a `file_id`.
+
+To attach a link as evidence, `addInternalControlLinkEvidence` takes an HTTP or
+HTTPS URL and uploads it to an internal control as a `.uri` file, the same
+evidence the console link form creates.
+
+Two tool groups work across resource types:
+
+- **Tags**: `createTag`, `updateTag`, `deleteTag`, `attachTag`, `detachTag`,
+  `listTags`, and `listTagsForResource` label records and list them by label.
+- **Search**: `search` finds any resource the caller is allowed to list. Bare
+  words match titles as prefixes, a resource id matches in full or by prefix,
+  every `tag:name` must match, and `type:name` narrows the resource types.
+
+Each tool advertises:
+
+- A name and description used by the client to select it.
+- JSON input and output schemas.
+- Behavior hints such as read-only, destructive, and idempotent.
+
+Behavior hints help clients present safer approvals, but they do not replace
+reviewing the tool arguments. The generated reference reflects the current
+server specification:
+
+<LinkCard
+  title="Browse the MCP tool reference"
+  description="Find tool names, schemas, categories, and behavior hints"
+  href="/docs/developers/api/mcp/tools"
+/>
+
+<span id="server-exploration" />
+
+## Explore with MCP Inspector
+
+Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to explore the Azeonics Comply MCP Server interactively:
+
+```bash
+export PROBO_OAUTH_TOKEN="your_oauth_token"
+npx @modelcontextprotocol/inspector --cli \
+  https://compliance.azeonics.com/api/mcp/v1 \
+  --transport http \
+  --header "Authorization: Bearer $PROBO_OAUTH_TOKEN" \
+  --method tools/list
+```
+
+The command lists the tools available through the server. Replace the endpoint
+for the EU region or a self-hosted deployment. The Inspector can also browse
+schemas, call tools, and expose protocol errors while troubleshooting.
+
+## Operational guidance
+
+- Give each client or environment its own token so access can be revoked
+  independently.
+- Grant only the scopes required by the workflow.
+- Keep credentials out of source control, logs, shared configuration, and
+  prompts.
+- Require explicit approval for write and destructive tools.
+- Paginate list operations until `next_cursor` is absent when a complete result
+  set is required.
+- Revoke exposed or unused credentials promptly.
+
+## Next steps
+
+<CardGrid>
+  <LinkCard
+    title="Paginate results"
+    description="Process complete result sets from Azeonics Comply list tools"
+    href="/docs/developers/api/mcp/pagination"
+  />
+  <LinkCard
+    title="Browse integrations"
+    description="Follow setup instructions for your MCP client"
+    href="/docs/developers/api/mcp/integrations"
+  />
+</CardGrid>

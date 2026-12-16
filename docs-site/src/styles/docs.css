@@ -1,0 +1,12 @@
+:root {
+  --sl-color-accent-low: #e0f7fc;
+  --sl-color-accent: #0197ba;
+  --sl-color-accent-high: #041e4b;
+  --color-border-low: var(--sl-color-gray-5);
+  --docs-surface-raised: var(--sl-color-bg-nav);
+}
+:root[data-theme="dark"] {
+  --sl-color-accent-low: #041e4b;
+  --sl-color-accent: #00c2ea;
+  --sl-color-accent-high: #e0f7fc;
+}

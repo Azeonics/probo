@@ -72,6 +72,7 @@
     "switchToDarkMode": "Switch to dark mode",
     "switchToLightMode": "Switch to light mode",
     "help": "Help",
+    "docs": "Docs",
     "signOut": "Sign out",
     "signOutFailed": "Cannot sign out"
   },

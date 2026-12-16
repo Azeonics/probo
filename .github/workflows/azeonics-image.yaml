@@ -50,6 +50,13 @@ jobs:
           NODE_ENV=production npm --workspace @probo/compliance-portal run build
           NODE_ENV=production npm --workspace @probo/employee-portal run build
 
+      - name: "Build docs site and check links"
+        working-directory: "docs-site"
+        run: |
+          npm ci
+          npm run build
+          npm run check-links
+
       - name: "Build probod binaries"
         env:
           CGO_ENABLED: "0"

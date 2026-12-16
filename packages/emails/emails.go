@@ -91,7 +91,7 @@ func DefaultPresenterConfig(baseURL string) PresenterConfig {
 		BaseURL:                         baseURL, // can change to custom domain when needed
 		PoweredByLogoPath:               brand.StaticPath(brand.PoweredByLogo),
 		SenderCompanyName:               "Azeonics",
-		SenderCompanyWebsiteURL:         "https://www.probo.com",
+		SenderCompanyWebsiteURL:         "https://www.azeonics.com",
 		SenderCompanyLogoPath:           brand.StaticPath(brand.SenderCompanyLogo),
 		SenderCompanyHeadquarterAddress: "Azeonics",
 	}

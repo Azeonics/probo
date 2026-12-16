@@ -1,0 +1,89 @@
+name: "Build Azeonics Comply image"
+
+# Builds the rebranded probod image from this fork and pushes it to GHCR.
+# Coolify pulls ghcr.io/<owner>/probo:latest (or a pinned sha tag).
+# Database schema and migrations are unchanged from upstream, so existing
+# users and data carry over as-is.
+
+on:
+  push:
+    branches: ["azeonics"]
+  workflow_dispatch:
+
+permissions:
+  contents: "read"
+  packages: "write"
+
+concurrency:
+  group: "azeonics-image"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: "ubuntu-latest"
+    steps:
+      - uses: "actions/checkout@v4"
+        with:
+          submodules: recursive
+
+      - uses: "actions/setup-go@v5"
+        with:
+          go-version-file: "go.mod"
+
+      - uses: "actions/setup-node@v4"
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: "Install JS dependencies"
+        run: |
+          npm install -g npm@^12.0.2
+          npm ci
+
+      - name: "Build frontend apps and emails"
+        run: |
+          npm --workspace @probo/emails run build
+          make relay
+          NODE_ENV=production npm --workspace @probo/console run build
+          NODE_ENV=production npm --workspace @probo/compliance-portal run build
+          NODE_ENV=production npm --workspace @probo/employee-portal run build
+
+      - name: "Build probod binaries"
+        env:
+          CGO_ENABLED: "0"
+          GOOS: "linux"
+          GOARCH: "amd64"
+        run: |
+          go generate ./pkg/server/api/connect/v1
+          go generate ./pkg/server/api/mcp/v1
+          go generate ./pkg/server/api/console/v1
+          go generate ./pkg/server/api/complianceportal/v1
+          VERSION="$(git describe --tags --match 'probod/v*' --abbrev=0 | sed 's#.*/v##')-azeonics"
+          BOOTSTRAP_VERSION="$(cat cmd/probod-bootstrap/VERSION)"
+          mkdir -p linux/amd64
+          go build -ldflags "-s -w -X 'main.version=${VERSION}' -X 'main.env=prod'" \
+            -o linux/amd64/probod ./cmd/probod/main.go
+          go build -ldflags "-s -w -X 'main.version=${BOOTSTRAP_VERSION}'" \
+            -o linux/amd64/probod-bootstrap ./cmd/probod-bootstrap/main.go
+          chmod +x linux/amd64/*
+
+      - uses: "docker/setup-buildx-action@v3"
+
+      - uses: "docker/login-action@v3"
+        with:
+          registry: "ghcr.io"
+          username: "${{ github.actor }}"
+          password: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: "Build and push image"
+        run: |
+          IMAGE="ghcr.io/$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')/probo"
+          docker buildx build \
+            --platform linux/amd64 \
+            --label "org.opencontainers.image.title=Azeonics Comply" \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --tag "${IMAGE}:latest" \
+            --tag "${IMAGE}:${GITHUB_SHA::7}" \
+            --push \
+            --file Dockerfile .

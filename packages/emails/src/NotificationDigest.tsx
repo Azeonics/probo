@@ -45,7 +45,7 @@ const listStyle = styleAttribute(documentList);
 
 export const NotificationDigest = () => {
   return (
-    <EmailLayout subject={'Your weekly Probo notifications at {{.OrganizationName}}'}>
+    <EmailLayout subject={'Your weekly Azeonics Comply notifications at {{.OrganizationName}}'}>
       <Text style={bodyText}>
         Here is what is still waiting on you this week at <strong>{'{{.OrganizationName}}'}</strong>:
       </Text>

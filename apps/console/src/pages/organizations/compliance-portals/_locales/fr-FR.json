@@ -533,14 +533,14 @@
     "connectionTitle": "Canal de notification",
     "notInstalledTitle": "Bot Slack non installé",
     "description": "Choisissez où envoyer les demandes d’accès à ce portail de conformité.",
-    "notInstalled": "Installez l’application Slack Probo depuis les paramètres de l’organisation avant de choisir un canal.",
+    "notInstalled": "Installez l’application Slack Azeonics Comply depuis les paramètres de l’organisation avant de choisir un canal.",
     "channel": {
       "label": "Canal",
       "placeholder": "Sélectionner un canal",
       "loadMore": "Afficher plus",
       "loadError": "Impossible de charger les canaux Slack.",
-      "emptyTitle": "En attente que vous invitiez @Probo dans un canal",
-      "emptyDescription": "@Probo n’a encore été invité dans aucun canal."
+      "emptyTitle": "En attente que vous invitiez @Azeonics Comply dans un canal",
+      "emptyDescription": "@Azeonics Comply n’a encore été invité dans aucun canal."
     },
     "actions": {
       "clear": "Effacer",
@@ -866,7 +866,7 @@
       "value": "Valeur",
       "ttl": "TTL : {{ttl}}",
       "copy": "Copier",
-      "purposePointToServers": "Pointer le domaine vers les serveurs Probo"
+      "purposePointToServers": "Pointer le domaine vers les serveurs Azeonics Comply"
     },
     "messages": {
       "copied": "Copié",

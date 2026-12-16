@@ -39,7 +39,7 @@ import (
 // These describe the Probo product itself (not the per-tenant deployment), so
 // they are the canonical brand homepage and logo rather than the baseURL.
 const (
-	proboBrandURI = "https://www.probo.com"
+	proboBrandURI = "https://azeonics.com"
 	proboLogoURI  = "https://www.probo.com/probo-logo-only.svg"
 )
 

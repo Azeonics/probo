@@ -316,14 +316,14 @@
     "connectionTitle": "Meldingskanaal",
     "notInstalledTitle": "Slack-bot niet geïnstalleerd",
     "description": "Kies waar toegangsverzoeken voor deze compliancepagina naartoe worden gestuurd.",
-    "notInstalled": "Installeer de Probo Slack-app via de organisatie-instellingen voordat u een kanaal kiest.",
+    "notInstalled": "Installeer de Azeonics Comply Slack-app via de organisatie-instellingen voordat u een kanaal kiest.",
     "channel": {
       "label": "Kanaal",
       "placeholder": "Selecteer kanaal",
       "loadMore": "Meer weergeven",
       "loadError": "Slack-kanalen laden is mislukt.",
-      "emptyTitle": "Wachten tot u @Probo in een kanaal uitnodigt",
-      "emptyDescription": "@Probo is nog in geen enkel kanaal uitgenodigd."
+      "emptyTitle": "Wachten tot u @Azeonics Comply in een kanaal uitnodigt",
+      "emptyDescription": "@Azeonics Comply is nog in geen enkel kanaal uitgenodigd."
     },
     "actions": {
       "clear": "Wissen",
@@ -487,7 +487,7 @@
       "value": "Waarde",
       "ttl": "TTL: {{ttl}}",
       "copy": "Kopiëren",
-      "purposePointToServers": "Wijs het domein naar de Probo-servers"
+      "purposePointToServers": "Wijs het domein naar de Azeonics Comply-servers"
     },
     "messages": {
       "copied": "Gekopieerd",

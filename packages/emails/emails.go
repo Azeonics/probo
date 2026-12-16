@@ -90,10 +90,10 @@ func DefaultPresenterConfig(baseURL string) PresenterConfig {
 		APIBaseURL:                      baseURL, // always API base URL
 		BaseURL:                         baseURL, // can change to custom domain when needed
 		PoweredByLogoPath:               brand.StaticPath(brand.PoweredByLogo),
-		SenderCompanyName:               "Probo",
+		SenderCompanyName:               "Azeonics",
 		SenderCompanyWebsiteURL:         "https://www.probo.com",
 		SenderCompanyLogoPath:           brand.StaticPath(brand.SenderCompanyLogo),
-		SenderCompanyHeadquarterAddress: "Probo Inc, 490 Post St, STE 640, San Francisco, CA, 94102, US",
+		SenderCompanyHeadquarterAddress: "Azeonics",
 	}
 }
 
@@ -114,12 +114,12 @@ func NewPresenter(baseURL string, fullName string) *Presenter {
 const (
 	subjectConfirmEmail                           = "Confirm your email address"
 	subjectPasswordReset                          = "Reset your password"
-	subjectInvitation                             = "Invitation to join %s on Probo"
+	subjectInvitation                             = "Invitation to join %s on Azeonics Comply"
 	subjectDocumentApproval                       = "Action Required – Please review and approve %s compliance documents"
 	subjectDocumentSigning                        = "Action Required – Please review and sign %s compliance documents"
 	subjectTaskAssigned                           = "Action Required – Tasks assigned to you at %s"
 	subjectTaskMentioned                          = "You were mentioned in tasks at %s"
-	subjectNotificationDigest                     = "Your weekly Probo notifications at %s"
+	subjectNotificationDigest                     = "Your weekly Azeonics Comply notifications at %s"
 	subjectDocumentExport                         = "Your document export is ready"
 	subjectFrameworkExport                        = "Your framework export is ready"
 	subjectCompliancePortalAccess                 = "Compliance Portal Access Invitation - %s"

@@ -36,7 +36,7 @@ export interface PoweredByProps {
 // "Powered by Probo" footer: a borderless attribution on the body surface, with
 // a dotted texture fading in from the bottom and the full Probo logo (picto +
 // wordmark).
-export function PoweredBy({ label = "Powered by", href = "https://www.probo.com/" }: PoweredByProps) {
+export function PoweredBy({ label = "Powered by", href = "https://azeonics.com/" }: PoweredByProps) {
   const slots = poweredBy();
 
   return (
@@ -47,7 +47,7 @@ export function PoweredBy({ label = "Powered by", href = "https://www.probo.com/
         <Text size={1} color="neutral">
           {label}
         </Text>
-        <a href={href} target="_blank" rel="noopener noreferrer" aria-label="Probo">
+        <a href={href} target="_blank" rel="noopener noreferrer" aria-label="Azeonics Comply">
           <ProboLogo className={slots.logo()} aria-hidden />
         </a>
       </div>

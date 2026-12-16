@@ -41,7 +41,7 @@ interface ErrorContent {
   descriptionKey: string;
 }
 
-const SUPPORT_HREF = "mailto:support@probo.com";
+const SUPPORT_HREF = "mailto:support@azeonics.com";
 
 // Map a caught error to the page-level copy. Recognizes the typed error
 // classes first, then falls back to the code embedded in generic Error

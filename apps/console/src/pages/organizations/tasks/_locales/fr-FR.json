@@ -213,7 +213,7 @@
       "defaultProjectNeedsTeam": "Choisissez une équipe par défaut avant de choisir un projet.",
       "noDefaultProject": "Aucun projet par défaut",
       "issueImport": "Importer les nouvelles issues",
-      "issueImportDescription": "Lorsque l'import est actif, chaque nouvelle issue de l'équipe par défaut, ou uniquement de son projet par défaut s'il est défini, crée une tâche Probo qui reste synchronisée.",
+      "issueImportDescription": "Lorsque l'import est actif, chaque nouvelle issue de l'équipe par défaut, ou uniquement de son projet par défaut s'il est défini, crée une tâche Azeonics Comply qui reste synchronisée.",
       "issueImportReadOnly": "Vous n'avez pas l'autorisation de modifier l'import des issues.",
       "issueImportNeedsTeam": "Choisissez une équipe par défaut avant d'activer l'import des issues.",
       "issueImportStatus": {
@@ -252,12 +252,12 @@
       "name": "Asana",
       "description": "Utilise une correspondance de projet pour l'état et la priorité.",
       "defaultProject": "Projet par défaut",
-      "defaultProjectDescription": "Les nouvelles tâches sont publiées dans ce projet, sauf si un autre projet est choisi. Laissez-le vide pour garder les nouvelles tâches dans Probo.",
+      "defaultProjectDescription": "Les nouvelles tâches sont publiées dans ce projet, sauf si un autre projet est choisi. Laissez-le vide pour garder les nouvelles tâches dans Azeonics Comply.",
       "noDefaultProject": "Aucun projet par défaut",
       "searchProject": "Rechercher des projets",
       "chooseProject": "Choisir un projet",
       "taskImport": "Importer les nouvelles tâches",
-      "taskImportDescription": "Actif crée une tâche Probo pour chaque nouvelle tâche du projet par défaut.",
+      "taskImportDescription": "Actif crée une tâche Azeonics Comply pour chaque nouvelle tâche du projet par défaut.",
       "taskImportReadOnly": "Vous n'avez pas l'autorisation de modifier l'import des tâches.",
       "taskImportNeedsProject": "Choisissez un projet par défaut avant d'activer l'import des tâches.",
       "taskImportStatus": {

@@ -9,7 +9,7 @@
   },
   "marketplacePage": {
     "title": "Marketplace",
-    "description": "Vendors Probo can connect to.",
+    "description": "Vendors Azeonics Comply can connect to.",
     "thirdParties": {
       "title": "Some of your third parties can be connected",
       "description": "The lightbulb icon marks a vendor that is already in your third-party list, but not connected yet.",
@@ -33,9 +33,9 @@
       "API_KEY": "API key"
     },
     "methodDescriptions": {
-      "WORKLOAD_IDENTITY": "Trust Probo with a cloud role. No long-lived secret.",
-      "GITHUB_APP": "Install the Probo GitHub App.",
-      "INSTALL": "Install the Probo app in the vendor.",
+      "WORKLOAD_IDENTITY": "Trust Azeonics Comply with a cloud role. No long-lived secret.",
+      "GITHUB_APP": "Install the Azeonics Comply GitHub App.",
+      "INSTALL": "Install the Azeonics Comply app in the vendor.",
       "OAUTH2": "Sign in with the vendor and grant access.",
       "CLIENT_CREDENTIALS": "Use a client ID and client secret.",
       "API_KEY": "Paste an API key from the vendor."
@@ -105,15 +105,15 @@
         "subscriptionId": "Enter a valid subscription ID.",
         "aws": {
           "create": "Could not create the connector. Check the role ARN and try again.",
-          "disconnected": "Probo could not assume the audit role. Confirm the stack is deployed in this account and that the issuer and subject match the values shown during setup."
+          "disconnected": "Azeonics Comply could not assume the audit role. Confirm the stack is deployed in this account and that the issuer and subject match the values shown during setup."
         },
         "gcp": {
           "create": "Could not create the connector. Check the provider resource and the service account email, then try again.",
-          "disconnected": "Probo could not impersonate the audit service account. Confirm that the module is applied in this project and that the issuer and subject match the values shown during setup."
+          "disconnected": "Azeonics Comply could not impersonate the audit service account. Confirm that the module is applied in this project and that the issuer and subject match the values shown during setup."
         },
         "azure": {
           "create": "Could not create the connector. Check the tenant, client, and subscription IDs, then try again.",
-          "disconnected": "Probo could not assume the audit identity. Confirm that the module is applied and that the issuer and subject match the values shown during setup. Federation can take a few minutes."
+          "disconnected": "Azeonics Comply could not assume the audit identity. Confirm that the module is applied and that the issuer and subject match the values shown during setup. Federation can take a few minutes."
         },
         "delete": "Could not delete the connector. Try again."
       },
@@ -128,14 +128,14 @@
   },
   "listPage": {
     "title": "Connectors",
-    "description": "The vendors Probo holds a credential for.",
+    "description": "The vendors Azeonics Comply holds a credential for.",
     "notFound": "Organization not found",
     "sections": {
       "connected": "Connected",
       "available": "Available"
     },
     "addMore": "Add more",
-    "suggestDescription": "Select \"Add more\" to see the full list of integrations Probo supports.",
+    "suggestDescription": "Select \"Add more\" to see the full list of integrations Azeonics Comply supports.",
     "emptyConnected": "No vendor is connected yet.",
     "emptyConnectedSearch": "No connected vendor matches your search.",
     "checkingStatuses": "Checking connection statuses…",
@@ -153,15 +153,15 @@
     "connectedCount": "{{connected}}/{{total}} connected",
     "connectionIssues": {
       "reconnect": "Reconnect {{provider}} to restore access.",
-      "credentials": "{{provider}} credentials are invalid. Probo cannot read this vendor with the current credentials.",
-      "notAuthorized": "{{provider}} accepted the credential but refused the request. Check the permissions this credential has, and whether the plan includes the API Probo uses."
+      "credentials": "{{provider}} credentials are invalid. Azeonics Comply cannot read this vendor with the current credentials.",
+      "notAuthorized": "{{provider}} accepted the credential but refused the request. Check the permissions this credential has, and whether the plan includes the API Azeonics Comply uses."
     },
     "organization": "Organization",
     "organizationPlaceholder": "Select an organization",
     "organizationsEmpty": {
       "title": "{{provider}} returned no organizations",
-      "description": "The organization may not have approved Probo's access yet, or the connected account may be a personal account rather than an organization.",
-      "remediation": "Review Probo's access"
+      "description": "The organization may not have approved Azeonics Comply's access yet, or the connected account may be a personal account rather than an organization.",
+      "remediation": "Review Azeonics Comply's access"
     },
     "comingSoon": "Coming soon",
     "actions": {
@@ -205,7 +205,7 @@
     "accounts": {
       "title": "Accounts",
       "empty": "No account is enabled on this credential yet.",
-      "discoveryFailed": "Probo cannot list accounts with these credentials.",
+      "discoveryFailed": "Azeonics Comply cannot list accounts with these credentials.",
       "unknown": "Unknown",
       "disconnect": "Disconnect",
       "disconnectTitle": "Disconnect account",
@@ -236,7 +236,7 @@
     },
     "delete": {
       "title": "Disconnect integration",
-      "description": "Disconnecting removes the credential Probo holds for {{name}} and deletes any access review sources using it. Any SCIM configuration using it must be removed first. Past campaign history is preserved.",
+      "description": "Disconnecting removes the credential Azeonics Comply holds for {{name}} and deletes any access review sources using it. Any SCIM configuration using it must be removed first. Past campaign history is preserved.",
       "confirm": "Disconnect"
     },
     "messages": {

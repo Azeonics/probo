@@ -156,7 +156,7 @@ export function ViewerDropdown({ identityKey }: ViewerDropdownProps) {
               ? t("nav.switchToLightMode")
               : t("nav.switchToDarkMode")}
           </DropdownItem>
-          <DropdownItem iconStart={<QuestionIcon />} render={<a href="mailto:support@probo.com" />}>
+          <DropdownItem iconStart={<QuestionIcon />} render={<a href="mailto:support@azeonics.com" />}>
             {t("viewerDropdown.actions.help")}
           </DropdownItem>
           <DropdownSeparator />

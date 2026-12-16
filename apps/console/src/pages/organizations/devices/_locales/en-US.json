@@ -2,7 +2,7 @@
   "devices": {
     "title": "Devices",
     "detailsTitle": "Device",
-    "description": "Manage computers enrolled with the Probo posture agent.",
+    "description": "Manage computers enrolled with the Azeonics Comply posture agent.",
     "empty": "No devices enrolled yet",
     "actions": {
       "add": "Add device",

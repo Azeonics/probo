@@ -26,7 +26,7 @@ export const ConfirmEmail = () => {
   return (
     <EmailLayout subject="Confirm your email address">
       <Text style={bodyText}>
-        Thanks for joining Probo! Please confirm your email address by clicking the button below:
+        Thanks for joining Azeonics Comply! Please confirm your email address by clicking the button below:
       </Text>
 
       <Section style={buttonContainer}>
@@ -36,7 +36,7 @@ export const ConfirmEmail = () => {
       </Section>
 
       <Text style={footerText}>
-        If you did not sign up for Probo, please ignore this email.
+        If you did not sign up for Azeonics Comply, please ignore this email.
       </Text>
     </EmailLayout>
   );

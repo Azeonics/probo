@@ -9,7 +9,7 @@
   },
   "marketplacePage": {
     "title": "Marketplace",
-    "description": "Les fournisseurs auxquels Probo peut se connecter.",
+    "description": "Les fournisseurs auxquels Azeonics Comply peut se connecter.",
     "thirdParties": {
       "title": "Certains de vos tiers peuvent être connectés",
       "description": "L'icône d'ampoule indique un fournisseur déjà présent dans votre liste de tiers, mais pas encore connecté.",
@@ -33,9 +33,9 @@
       "API_KEY": "Clé API"
     },
     "methodDescriptions": {
-      "WORKLOAD_IDENTITY": "Faites confiance à Probo avec un rôle cloud, sans secret de longue durée.",
-      "GITHUB_APP": "Installez l'application GitHub Probo.",
-      "INSTALL": "Installez l'application Probo chez le fournisseur.",
+      "WORKLOAD_IDENTITY": "Faites confiance à Azeonics Comply avec un rôle cloud, sans secret de longue durée.",
+      "GITHUB_APP": "Installez l'application GitHub Azeonics Comply.",
+      "INSTALL": "Installez l'application Azeonics Comply chez le fournisseur.",
       "OAUTH2": "Connectez-vous chez le fournisseur et accordez l'accès.",
       "CLIENT_CREDENTIALS": "Utilisez un identifiant client et un secret client.",
       "API_KEY": "Collez une clé API du fournisseur."
@@ -106,15 +106,15 @@
         "delete": "Impossible de supprimer le connecteur. Réessayez.",
         "aws": {
           "create": "Échec de la création du connecteur. Vérifiez l’ARN du rôle et réessayez.",
-          "disconnected": "Probo n’a pas pu endosser le rôle d’audit. Vérifiez que la stack est déployée dans ce compte et que l’émetteur et le sujet correspondent aux valeurs affichées lors de la configuration."
+          "disconnected": "Azeonics Comply n’a pas pu endosser le rôle d’audit. Vérifiez que la stack est déployée dans ce compte et que l’émetteur et le sujet correspondent aux valeurs affichées lors de la configuration."
         },
         "gcp": {
           "create": "Échec de la création du connecteur. Vérifiez la ressource du fournisseur et l’e-mail du compte de service, puis réessayez.",
-          "disconnected": "Probo n’a pas pu usurper le compte de service d’audit. Vérifiez que le module est appliqué dans ce projet et que l’émetteur et le sujet correspondent aux valeurs affichées lors de la configuration."
+          "disconnected": "Azeonics Comply n’a pas pu usurper le compte de service d’audit. Vérifiez que le module est appliqué dans ce projet et que l’émetteur et le sujet correspondent aux valeurs affichées lors de la configuration."
         },
         "azure": {
           "create": "Échec de la création du connecteur. Vérifiez les identifiants de locataire, d’application et d’abonnement, puis réessayez.",
-          "disconnected": "Probo n’a pas pu assumer l’identité d’audit. Vérifiez que le module est appliqué et que l’émetteur et le sujet correspondent aux valeurs affichées. La fédération peut prendre quelques minutes."
+          "disconnected": "Azeonics Comply n’a pas pu assumer l’identité d’audit. Vérifiez que le module est appliqué et que l’émetteur et le sujet correspondent aux valeurs affichées. La fédération peut prendre quelques minutes."
         }
       },
       "actions": {
@@ -128,14 +128,14 @@
   },
   "listPage": {
     "title": "Connecteurs",
-    "description": "Les fournisseurs pour lesquels Probo détient un identifiant.",
+    "description": "Les fournisseurs pour lesquels Azeonics Comply détient un identifiant.",
     "notFound": "Organisation introuvable",
     "sections": {
       "connected": "Connectés",
       "available": "Disponibles"
     },
     "addMore": "Ajouter plus",
-    "suggestDescription": "Sélectionnez \"Ajouter plus\" pour voir la liste complète des intégrations prises en charge par Probo.",
+    "suggestDescription": "Sélectionnez \"Ajouter plus\" pour voir la liste complète des intégrations prises en charge par Azeonics Comply.",
     "emptyConnected": "Aucun fournisseur n'est encore connecté.",
     "emptyConnectedSearch": "Aucun fournisseur connecté ne correspond à votre recherche.",
     "checkingStatuses": "Vérification des statuts de connexion…",
@@ -153,15 +153,15 @@
     "connectedCount": "{{connected}}/{{total}} connectés",
     "connectionIssues": {
       "reconnect": "Reconnectez {{provider}} pour rétablir l'accès.",
-      "credentials": "Les identifiants {{provider}} ne sont pas valides. Probo ne peut pas lire ce fournisseur avec les identifiants actuels.",
-      "notAuthorized": "{{provider}} a accepté l'identifiant mais a refusé la requête. Vérifiez les permissions de cet identifiant et si votre offre inclut l'API utilisée par Probo."
+      "credentials": "Les identifiants {{provider}} ne sont pas valides. Azeonics Comply ne peut pas lire ce fournisseur avec les identifiants actuels.",
+      "notAuthorized": "{{provider}} a accepté l'identifiant mais a refusé la requête. Vérifiez les permissions de cet identifiant et si votre offre inclut l'API utilisée par Azeonics Comply."
     },
     "organization": "Organisation",
     "organizationPlaceholder": "Sélectionner une organisation",
     "organizationsEmpty": {
       "title": "{{provider}} n’a renvoyé aucune organisation",
-      "description": "L’organisation n’a peut-être pas encore approuvé l’accès de Probo, ou le compte connecté est un compte personnel et non une organisation.",
-      "remediation": "Vérifier l’accès de Probo"
+      "description": "L’organisation n’a peut-être pas encore approuvé l’accès de Azeonics Comply, ou le compte connecté est un compte personnel et non une organisation.",
+      "remediation": "Vérifier l’accès de Azeonics Comply"
     },
     "comingSoon": "Bientôt disponible",
     "actions": {
@@ -205,7 +205,7 @@
     "accounts": {
       "title": "Comptes",
       "empty": "Aucun compte n'est encore activé sur cet identifiant.",
-      "discoveryFailed": "Probo ne peut pas lister les comptes avec ces identifiants.",
+      "discoveryFailed": "Azeonics Comply ne peut pas lister les comptes avec ces identifiants.",
       "unknown": "Inconnu",
       "disconnect": "Déconnecter",
       "disconnectTitle": "Déconnecter le compte",
@@ -236,7 +236,7 @@
     },
     "delete": {
       "title": "Déconnecter l'intégration",
-      "description": "La déconnexion supprime l'identifiant que Probo détient pour {{name}} ainsi que toutes les sources d'accès qui l'utilisent. Toute configuration SCIM qui l'utilise doit d'abord être supprimée. L'historique des campagnes passées est conservé.",
+      "description": "La déconnexion supprime l'identifiant que Azeonics Comply détient pour {{name}} ainsi que toutes les sources d'accès qui l'utilisent. Toute configuration SCIM qui l'utilise doit d'abord être supprimée. L'historique des campagnes passées est conservé.",
       "confirm": "Déconnecter"
     },
     "messages": {

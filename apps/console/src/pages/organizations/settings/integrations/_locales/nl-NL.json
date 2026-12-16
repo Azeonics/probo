@@ -9,7 +9,7 @@
   },
   "marketplacePage": {
     "title": "Marketplace",
-    "description": "Leveranciers waarmee Probo verbinding kan maken.",
+    "description": "Leveranciers waarmee Azeonics Comply verbinding kan maken.",
     "thirdParties": {
       "title": "Sommige van uw derde partijen kunnen worden verbonden",
       "description": "Het gloeilampictogram markeert een leverancier die al in uw lijst met derde partijen staat, maar nog niet is verbonden.",
@@ -33,9 +33,9 @@
       "API_KEY": "API-sleutel"
     },
     "methodDescriptions": {
-      "WORKLOAD_IDENTITY": "Vertrouw Probo met een cloudrol, zonder langlevend geheim.",
-      "GITHUB_APP": "Installeer de Probo GitHub-app.",
-      "INSTALL": "Installeer de Probo-app bij de leverancier.",
+      "WORKLOAD_IDENTITY": "Vertrouw Azeonics Comply met een cloudrol, zonder langlevend geheim.",
+      "GITHUB_APP": "Installeer de Azeonics Comply GitHub-app.",
+      "INSTALL": "Installeer de Azeonics Comply-app bij de leverancier.",
       "OAUTH2": "Meld u aan bij de leverancier en verleen toegang.",
       "CLIENT_CREDENTIALS": "Gebruik een client-ID en clientgeheim.",
       "API_KEY": "Plak een API-sleutel van de leverancier."
@@ -106,15 +106,15 @@
         "delete": "Kan de connector niet verwijderen. Probeer het opnieuw.",
         "aws": {
           "create": "Aanmaken van de connector mislukt. Controleer de rol-ARN en probeer het opnieuw.",
-          "disconnected": "Probo kon de auditrol niet aannemen. Controleer of de stack in dit account is uitgerold en of de issuer en het subject overeenkomen met de waarden die tijdens de installatie zijn getoond."
+          "disconnected": "Azeonics Comply kon de auditrol niet aannemen. Controleer of de stack in dit account is uitgerold en of de issuer en het subject overeenkomen met de waarden die tijdens de installatie zijn getoond."
         },
         "gcp": {
           "create": "Aanmaken van de connector mislukt. Controleer de providerresource en het e-mailadres van het serviceaccount en probeer het opnieuw.",
-          "disconnected": "Probo kon het audit-serviceaccount niet impersoneren. Controleer of de module in dit project is toegepast en of de issuer en het subject overeenkomen met de waarden die tijdens de installatie zijn getoond."
+          "disconnected": "Azeonics Comply kon het audit-serviceaccount niet impersoneren. Controleer of de module in dit project is toegepast en of de issuer en het subject overeenkomen met de waarden die tijdens de installatie zijn getoond."
         },
         "azure": {
           "create": "Aanmaken van de connector mislukt. Controleer de tenant-, client- en abonnements-ID’s en probeer het opnieuw.",
-          "disconnected": "Probo kon de audit-identiteit niet aannemen. Controleer of de module is toegepast en of de issuer en het subject overeenkomen. Federatie kan enkele minuten duren."
+          "disconnected": "Azeonics Comply kon de audit-identiteit niet aannemen. Controleer of de module is toegepast en of de issuer en het subject overeenkomen. Federatie kan enkele minuten duren."
         }
       },
       "actions": {
@@ -128,14 +128,14 @@
   },
   "listPage": {
     "title": "Connectoren",
-    "description": "De leveranciers waarvoor Probo een credential heeft.",
+    "description": "De leveranciers waarvoor Azeonics Comply een credential heeft.",
     "notFound": "Organisatie niet gevonden",
     "sections": {
       "connected": "Verbonden",
       "available": "Beschikbaar"
     },
     "addMore": "Meer toevoegen",
-    "suggestDescription": "Selecteer \"Meer toevoegen\" om de volledige lijst met integraties te zien die Probo ondersteunt.",
+    "suggestDescription": "Selecteer \"Meer toevoegen\" om de volledige lijst met integraties te zien die Azeonics Comply ondersteunt.",
     "emptyConnected": "Er is nog geen leverancier verbonden.",
     "emptyConnectedSearch": "Geen verbonden leverancier komt overeen met uw zoekopdracht.",
     "checkingStatuses": "Verbindingsstatussen worden gecontroleerd…",
@@ -153,15 +153,15 @@
     "connectedCount": "{{connected}}/{{total}} verbonden",
     "connectionIssues": {
       "reconnect": "Verbind {{provider}} opnieuw om de toegang te herstellen.",
-      "credentials": "De {{provider}}-credentials zijn ongeldig. Probo kan deze leverancier niet lezen met de huidige credentials.",
-      "notAuthorized": "{{provider}} heeft de credential geaccepteerd maar het verzoek geweigerd. Controleer de rechten van deze credential en of uw abonnement de API bevat die Probo gebruikt."
+      "credentials": "De {{provider}}-credentials zijn ongeldig. Azeonics Comply kan deze leverancier niet lezen met de huidige credentials.",
+      "notAuthorized": "{{provider}} heeft de credential geaccepteerd maar het verzoek geweigerd. Controleer de rechten van deze credential en of uw abonnement de API bevat die Azeonics Comply gebruikt."
     },
     "organization": "Organisatie",
     "organizationPlaceholder": "Selecteer een organisatie",
     "organizationsEmpty": {
       "title": "{{provider}} heeft geen organisaties geretourneerd",
-      "description": "De organisatie heeft de toegang van Probo mogelijk nog niet goedgekeurd, of het gekoppelde account is een persoonlijk account in plaats van een organisatie.",
-      "remediation": "Bekijk de toegang van Probo"
+      "description": "De organisatie heeft de toegang van Azeonics Comply mogelijk nog niet goedgekeurd, of het gekoppelde account is een persoonlijk account in plaats van een organisatie.",
+      "remediation": "Bekijk de toegang van Azeonics Comply"
     },
     "comingSoon": "Binnenkort beschikbaar",
     "actions": {
@@ -205,7 +205,7 @@
     "accounts": {
       "title": "Accounts",
       "empty": "Er is nog geen account ingeschakeld op deze credential.",
-      "discoveryFailed": "Probo kan met deze credentials geen accounts opvragen.",
+      "discoveryFailed": "Azeonics Comply kan met deze credentials geen accounts opvragen.",
       "unknown": "Onbekend",
       "disconnect": "Verbinding verbreken",
       "disconnectTitle": "Account loskoppelen",
@@ -236,7 +236,7 @@
     },
     "delete": {
       "title": "Verbinding met integratie verbreken",
-      "description": "Het verbreken verwijdert de credential die Probo voor {{name}} bewaart en verwijdert alle toegangsbeoordelingsbronnen die deze gebruiken. SCIM-bruggen die deze connector gebruiken moeten eerst worden verwijderd. De geschiedenis van eerdere campagnes blijft behouden.",
+      "description": "Het verbreken verwijdert de credential die Azeonics Comply voor {{name}} bewaart en verwijdert alle toegangsbeoordelingsbronnen die deze gebruiken. SCIM-bruggen die deze connector gebruiken moeten eerst worden verwijderd. De geschiedenis van eerdere campagnes blijft behouden.",
       "confirm": "Verbinding verbreken"
     },
     "messages": {

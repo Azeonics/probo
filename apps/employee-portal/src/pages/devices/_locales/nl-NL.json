@@ -72,20 +72,20 @@
   "steps": {
     "review": {
       "title": "Apparaatgegevens bekijken",
-      "description": "Bekijk wat Probo Agent zal opslaan."
+      "description": "Bekijk wat Azeonics Comply Agent zal opslaan."
     },
     "download": {
       "title": "Download de agent",
       "description": "Installeer de desktopagent"
     },
     "enroll": {
-      "title": "Open Probo Agent",
+      "title": "Open Azeonics Comply Agent",
       "description": "Rond de registratie van dit apparaat af."
     }
   },
   "review": {
     "title": "Verzamelde gegevens bekijken",
-    "description": "Probo verzamelt de volgende apparaatmetadata voor inventarisatie- en postuurrapportage.",
+    "description": "Azeonics Comply verzamelt de volgende apparaatmetadata voor inventarisatie- en postuurrapportage.",
     "understand": "Ik begrijp het",
     "thisDevice": {
       "title": "Dit apparaat",
@@ -103,7 +103,7 @@
       "title": "Systeemdetails",
       "platform": "Platform",
       "osVersion": "OS-versie",
-      "agentVersion": "Versie van de Probo-agent"
+      "agentVersion": "Versie van de Azeonics Comply-agent"
     },
     "activity": {
       "title": "Activiteitssignalen",
@@ -113,9 +113,9 @@
     }
   },
   "download": {
-    "title": "Download Probo Agent",
+    "title": "Download Azeonics Comply Agent",
     "description": "Installeer de app om dit apparaat te beveiligen en te koppelen aan uw organisatie.",
-    "featured": "Probo Agent voor macOS",
+    "featured": "Azeonics Comply Agent voor macOS",
     "continue": "Doorgaan",
     "download": "Downloaden",
     "downloadNamed": "{{title}} downloaden",
@@ -130,8 +130,8 @@
   },
   "enroll": {
     "title": "Ga verder in de app",
-    "description": "Open Probo Agent om de registratie van dit apparaat af te ronden.",
-    "open": "Probo Agent openen",
+    "description": "Open Azeonics Comply Agent om de registratie van dit apparaat af te ronden.",
+    "open": "Azeonics Comply Agent openen",
     "preparing": "Voorbereiden…",
     "waiting": "Wachten op de eerste check-in van de agent…",
     "timedOut": "We hebben nog niets van de agent gehoord. Zorg ervoor dat de desktopagent is geïnstalleerd en actief, en probeer het opnieuw.",

@@ -170,7 +170,7 @@ export function TopBarUserMenu({
               ? t("userMenu.switchToLightMode")
               : t("userMenu.switchToDarkMode")}
           </DropdownItem>
-          <DropdownItem iconStart={<QuestionIcon />} render={<a href="mailto:support@probo.com" />}>
+          <DropdownItem iconStart={<QuestionIcon />} render={<a href="mailto:support@azeonics.com" />}>
             {t("userMenu.help")}
           </DropdownItem>
           <DropdownSeparator />

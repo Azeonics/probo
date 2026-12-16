@@ -213,7 +213,7 @@
       "defaultProjectNeedsTeam": "Choose a default team before choosing a project.",
       "noDefaultProject": "No default project",
       "issueImport": "Import new issues",
-      "issueImportDescription": "Active creates a Probo task for each new issue on the default team, or only on its default project when one is set, and keeps it in sync.",
+      "issueImportDescription": "Active creates a Azeonics Comply task for each new issue on the default team, or only on its default project when one is set, and keeps it in sync.",
       "issueImportReadOnly": "You don't have permission to change issue import.",
       "issueImportNeedsTeam": "Choose a default team before activating issue import.",
       "issueImportStatus": {
@@ -243,12 +243,12 @@
       "name": "Asana",
       "description": "Uses a project mapping for state and priority.",
       "defaultProject": "Default project",
-      "defaultProjectDescription": "New tasks are published to this project unless another project is chosen. Leave it empty to keep new tasks in Probo.",
+      "defaultProjectDescription": "New tasks are published to this project unless another project is chosen. Leave it empty to keep new tasks in Azeonics Comply.",
       "noDefaultProject": "No default project",
       "searchProject": "Search projects",
       "chooseProject": "Choose a project",
       "taskImport": "Import new tasks",
-      "taskImportDescription": "Active creates a Probo task for each new task in the default project.",
+      "taskImportDescription": "Active creates a Azeonics Comply task for each new task in the default project.",
       "taskImportReadOnly": "You don't have permission to change task import.",
       "taskImportNeedsProject": "Choose a default project before activating task import.",
       "taskImportStatus": {

@@ -72,20 +72,20 @@
   "steps": {
     "review": {
       "title": "Vérifier les informations de l’appareil",
-      "description": "Découvrez ce que l’agent Probo enregistrera."
+      "description": "Découvrez ce que l’agent Azeonics Comply enregistrera."
     },
     "download": {
       "title": "Télécharger l’agent",
       "description": "Installer l’agent de bureau"
     },
     "enroll": {
-      "title": "Ouvrir l’agent Probo",
+      "title": "Ouvrir l’agent Azeonics Comply",
       "description": "Terminer l’inscription de cet appareil."
     }
   },
   "review": {
     "title": "Vérifier les données collectées",
-    "description": "Probo collecte les métadonnées d’appareil suivantes à des fins d’inventaire et de rapport de posture.",
+    "description": "Azeonics Comply collecte les métadonnées d’appareil suivantes à des fins d’inventaire et de rapport de posture.",
     "understand": "J’ai compris",
     "thisDevice": {
       "title": "Cet appareil",
@@ -103,7 +103,7 @@
       "title": "Détails système",
       "platform": "Plateforme",
       "osVersion": "Version du système",
-      "agentVersion": "Version de l’agent Probo"
+      "agentVersion": "Version de l’agent Azeonics Comply"
     },
     "activity": {
       "title": "Signaux d’activité",
@@ -113,9 +113,9 @@
     }
   },
   "download": {
-    "title": "Télécharger l’agent Probo",
+    "title": "Télécharger l’agent Azeonics Comply",
     "description": "Installez l’application pour sécuriser cet appareil et le connecter à votre organisation.",
-    "featured": "Agent Probo pour macOS",
+    "featured": "Agent Azeonics Comply pour macOS",
     "continue": "Continuer",
     "download": "Télécharger",
     "downloadNamed": "Télécharger {{title}}",
@@ -130,8 +130,8 @@
   },
   "enroll": {
     "title": "Continuer dans l’application",
-    "description": "Ouvrez l’agent Probo pour terminer l’inscription de cet appareil.",
-    "open": "Ouvrir l’agent Probo",
+    "description": "Ouvrez l’agent Azeonics Comply pour terminer l’inscription de cet appareil.",
+    "open": "Ouvrir l’agent Azeonics Comply",
     "preparing": "Préparation…",
     "waiting": "En attente de la première connexion de l’agent…",
     "timedOut": "Nous n’avons toujours pas de nouvelles de l’agent. Assurez-vous que l’agent de bureau est installé et en cours d’exécution, puis réessayez.",

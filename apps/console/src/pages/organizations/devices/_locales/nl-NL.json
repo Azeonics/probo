@@ -2,7 +2,7 @@
   "devices": {
     "title": "Apparaten",
     "detailsTitle": "Apparaat",
-    "description": "Beheer computers die zijn geregistreerd met de Probo posture agent.",
+    "description": "Beheer computers die zijn geregistreerd met de Azeonics Comply posture agent.",
     "empty": "Nog geen apparaten geregistreerd",
     "actions": {
       "add": "Apparaat toevoegen",

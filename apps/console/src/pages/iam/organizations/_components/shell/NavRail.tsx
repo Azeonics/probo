@@ -407,7 +407,7 @@ export function NavRail({
         <NavRailItem
           icon={LifebuoyIcon}
           label={t("nav.help")}
-          href="mailto:support@probo.com"
+          href="mailto:support@azeonics.com"
           weight="regular"
         />
         {organization.canListNotifications && (

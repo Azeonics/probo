@@ -2,7 +2,7 @@
   "devices": {
     "title": "Appareils",
     "detailsTitle": "Appareil",
-    "description": "Gérez les ordinateurs enrôlés avec l’agent de posture Probo.",
+    "description": "Gérez les ordinateurs enrôlés avec l’agent de posture Azeonics Comply.",
     "empty": "Aucun appareil enrôlé pour le moment",
     "actions": {
       "add": "Ajouter un appareil",
